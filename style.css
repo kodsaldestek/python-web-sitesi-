@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins', sans-serif;
+  overflow:hidden;
+  background:#0b0b1e;
+  position:relative;
+  color:#fff;
+}
+
+/* Canvas full screen */
+#particles {
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:100%;
+  z-index:-1;
+}
+
+/* Login kutusu cam efekti */
+.login-container {
+  position:relative;
+  z-index:10;
+  width:380px;
+  padding:60px 40px;
+  background: rgba(255,255,255,0.08);
+  border-radius:25px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 60px rgba(0,0,0,0.5);
+  text-align:center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.login-container:hover {
+  transform: scale(1.03);
+  box-shadow:0 0 100px rgba(0,0,0,0.6);
+}
+
+h1 {
+  font-size:2em;
+  margin-bottom:35px;
+  background: linear-gradient(90deg, #00f0ff, #ff00ff, #ffff00);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from{ filter: drop-shadow(0 0 10px #00f0ff); }
+  to{ filter: drop-shadow(0 0 30px #ff00ff); }
+}
+
+.input-group { margin-bottom:20px; }
+input {
+  width:100%;
+  padding:14px 18px;
+  border:none;
+  border-radius:12px;
+  background: rgba(255,255,255,0.12);
+  color:white;
+  font-size:1em;
+  outline:none;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
+}
+
+input:focus {
+  background: rgba(255,255,255,0.25);
+  box-shadow:0 0 20px rgba(0,255,255,0.6), 0 0 40px rgba(255,0,255,0.3);
+  transform: scale(1.05);
+}
+
+button {
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  background: linear-gradient(90deg, #00f0ff, #ff00ff, #ffff00);
+  background-size: 300% 100%;
+  color:#000;
+  font-weight:600;
+  cursor:pointer;
+  font-size:1em;
+  animation: gradientMove 4s ease infinite;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  100%{background-position:100% 50%;}
+}
+
+button:hover{
+  transform: scale(1.1);
+  box-shadow:0 0 40px rgba(255,255,255,0.8);
+}
